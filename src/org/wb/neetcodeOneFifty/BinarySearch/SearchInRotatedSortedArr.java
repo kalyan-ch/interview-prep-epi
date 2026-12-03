@@ -9,22 +9,32 @@ public class SearchInRotatedSortedArr {
     }
 
     public static int search(int[] nums, int target) {
-        int result = -1;
-        int l = 0, r = nums.length - 1;
-        while (l <= r) {
-            int m = (l + r) / 2;
+        int left = 0, right = nums.length - 1;
 
-            if(nums[m] == target) {
-                return m;
+        while (left <= right) {
+            int mid = (right + left) / 2;
+
+            if (target == nums[mid]) {
+                return mid;
             }
 
-            if (nums[m] >= nums[l]) {
-                l = m + 1;
+            // left sorted portion
+            if(nums[left] <= nums[mid]) {
+                if (target > nums[mid] || target < nums[left]) {
+                    left = mid + 1;
+                } else {
+                    right = mid - 1;
+                }
+            // right sorted portion
             } else {
-                r = m - 1;
+                if (target < nums[mid] || target > nums[right]) {
+                    right = mid - 1;
+                } else {
+                    left = mid + 1;
+                }
             }
         }
 
-        return result;
+        return -1;
     }
 }
